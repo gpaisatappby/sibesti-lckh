@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sibesti LCKH - Guru PAI</title>
+    <!-- Library Eksternal -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * { font-family: Arial, Helvetica, sans-serif !important; }
+        .official-table { border-collapse: collapse; width: 100%; border: 1.5pt solid black; }
+        .official-table th, .official-table td { border: 1pt solid black; padding: 8px; font-size: 11pt; color: black !important; }
+        .official-table th { background-color: #f1f5f9; text-transform: uppercase; font-weight: bold; }
+        
+        @media print {
+            @page { size: A4; margin: 1.5cm; }
+            .no-print { display: none !important; }
+            body { background: white !important; padding: 0 !important; }
+            .print-area { width: 100% !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+        }
+        
+        .fade-in { animation: fadeIn 0.4s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+
+    <div id="app">
+        <!-- Loader Global -->
+        <div id="global-loader" class="hidden fixed inset-0 z-[200] bg-white/80 flex items-center justify-center flex-col gap-2">
+            <i data-lucide="loader-2" class="animate-spin text-emerald-600 w-12 h-12"></i>
+            <span class="font-bold text-xs uppercase tracking-widest text-slate-600">Sinkronisasi Database...</span>
+        </div>
+
+        <!-- ==========================================
+             HALAMAN AUTH
+             ========================================== -->
+        <div id="view-auth" class="min-h-screen flex items-center justify-center p-4 bg-slate-200 bg-[url('https://sikawanbaru.bekasikab.go.id/assets/img/bg-login.jpg')] bg-cover bg-center text-center">
+            <div class="bg-white/95 rounded-[2rem] shadow-2xl flex flex-col md:flex-row max-w-5xl w-full overflow-hidden min-h-[620px] border border-white/20">
+                <div class="w-full md:w-1/2 p-12 flex flex-col justify-between bg-white border-r">
+                    <div class="flex justify-end items-start w-full">
+                        <div class="flex items-center gap-2 text-left">
+                            <div class="font-bold">
+                                <div class="text-[10px] text-slate-800 uppercase leading-none">Dinas Pendidikan</div>
+                                <div class="text-[8px] text-slate-500 uppercase">Kabupaten Bekasi</div>
+                            </div>
+                            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjnXjJppSxYYG2_sNhAy4kgHGPOa3sqHx4fJF0WA0hVt1s2HUmpH2e14SwXHZYJ8SEc6lcGUTYKJwtp32ZC5Nc3cvYG2SfX0LKRKYIkO17YssUR6wUqRZ68nD4pMbViH9Lg9wvLpLg-55pv8L7d_bZdomjxThsL7QI5QQrIIeQA7eeYB-mEWWlbV-lGKfo/s2792/Logo_Kabupaten_Bekasi.jpg" class="h-10 w-auto" alt="Bekasi">
+                        </div>
+                    </div>
+                    <div class="py-6 flex flex-col items-center">
+                        <h2 class="text-red-600 text-6xl font-black italic mb-2 tracking-tighter leading-none">Sibesti LCKH</h2>
+                        <div class="border-y-2 py-2 w-full">
+                            <p class="text-slate-600 font-bold text-lg uppercase tracking-widest leading-tight">Laporan Capaian Kinerja Harian</p>
+                            <p class="text-slate-500 font-bold text-sm uppercase tracking-wider">Guru Pendidikan Agama Islam (GPAI)</p>
+                        </div>
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEieg2rVP6yMnKIn4w-RyPPu0aX2Y5RuVKZjbmCX22xeufDzoOzi8CVbCHIsVWPIAWVdlsgNlCildj4SBwnYqar7Prssf3g7H0PmSJ8X55wMlRFMwilGx1R_zYsY7kH66KhIyuIAjCQXPBNp4hVCbicFN8nAu3BnjjYsuE3dGdfjX1DZc_4ALeM7_i3iOeI/s1527/Kementerian_Agama_new_logo-removebg-preview.png" class="w-48 h-auto mt-8 drop-shadow-2xl" alt="Kemenag">
+                    </div>
+                    <div class="h-2 w-full bg-gradient-to-r from-emerald-800 via-emerald-500 to-yellow-500 rounded-full"></div>
+                </div>
+
+                <div class="w-full md:w-1/2 p-12 flex flex-col justify-center bg-white relative">
+                    <div id="auth-login" class="space-y-6 max-w-sm mx-auto w-full fade-in">
+                        <form id="form-login" class="space-y-6">
+                            <!-- Judul Login: Sibesti - Login -->
+                            <div class="text-center mb-4"><h1 class="text-4xl font-bold text-slate-800 border-b-4 border-emerald-500 inline-block px-2 uppercase italic leading-none">Sibesti - Login</h1></div>
+                            <div class="space-y-4 text-left font-bold">
+                                <div class="space-y-1">
+                                    <label class="text-[10px] text-slate-400 uppercase tracking-widest ml-1 block">NIP</label>
+                                    <input type="text" id="login-username" required class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none" placeholder="Masukkan NIP">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] text-slate-400 uppercase tracking-widest ml-1 block">Password</label>
+                                    <div class="relative">
+                                        <input type="password" id="login-password" required class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none pr-12" placeholder="••••••••">
+                                        <button type="button" onclick="togglePasswordVisibility()" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400">
+                                            <i id="eye-icon" data-lucide="eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <button type="button" onclick="showAuthPanel('forgot')" class="text-[11px] font-bold text-blue-600 hover:underline uppercase tracking-tight">LUPA PASSWORD?</button>
+                            </div>
+                            <button type="submit" class="w-full bg-[#1e293b] text-white font-bold py-5 rounded-2xl shadow-xl uppercase tracking-widest text-sm">Sign In</button>
+                            <p class="text-center text-xs font-bold text-slate-400 uppercase">Belum punya akun? <button type="button" onclick="showAuthPanel('register')" class="text-blue-600 font-black underline">Daftar Sekarang</button></p>
+                        </form>
+                    </div>
+
+                    <div id="auth-register" class="hidden space-y-6 max-w-sm mx-auto w-full fade-in">
+                        <div class="text-center mb-4"><h1 class="text-3xl font-bold text-slate-800 border-b-4 border-blue-500 inline-block px-2 uppercase italic leading-none">Daftar Akun</h1></div>
+                        <form id="form-reg" class="space-y-4 text-left font-bold">
+                            <input id="reg-nip" required class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none" placeholder="Masukkan NIP">
+                            <input id="reg-nama" required class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none" placeholder="Nama Lengkap & Gelar">
+                            <input id="reg-sekolah" required class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none" placeholder="Sekolah / Unit Kerja">
+                            <input id="reg-pass" type="password" required class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none" placeholder="Password Baru">
+                            <button type="submit" class="w-full bg-blue-600 text-white font-bold py-5 rounded-2xl shadow-xl uppercase tracking-widest text-sm mt-2">Kirim Data Daftar</button>
+                            <button type="button" onclick="showAuthPanel('login')" class="w-full text-slate-400 font-bold text-[10px] uppercase underline text-center">Batal</button>
+                        </form>
+                    </div>
+
+                    <div id="auth-forgot" class="hidden space-y-6 max-w-sm mx-auto w-full fade-in">
+                        <div class="text-center mb-4"><h1 class="text-3xl font-bold text-slate-800 border-b-4 border-orange-500 inline-block px-2 uppercase italic leading-none">Reset Sandi</h1></div>
+                        <form id="form-forgot-req" class="space-y-4 text-left font-bold">
+                            <input id="forgot-nip" required class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none" placeholder="Ketik NIP Anda">
+                            <button type="submit" class="w-full bg-orange-600 text-white font-bold py-5 rounded-2xl shadow-xl uppercase tracking-widest text-sm">Kirim Permintaan Reset</button>
+                            <button type="button" onclick="showAuthPanel('login')" class="w-full text-slate-400 font-bold text-[10px] uppercase underline text-center">Batal</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             HALAMAN UTAMA
+             ========================================== -->
+        <div id="view-main" class="hidden min-h-screen flex flex-col">
+            <nav class="no-print bg-white border-b px-8 py-4 flex justify-between items-center sticky top-0 z-50 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="bg-emerald-700 p-2 rounded-xl text-white shadow-md"><i data-lucide="file-text"></i></div>
+                    <span class="font-bold text-xl tracking-tighter uppercase leading-none text-slate-800">Sibesti LCKH</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="p-3 rounded-xl transition-all text-emerald-600 bg-emerald-50"><i data-lucide="layout-dashboard"></i></button>
+                    <button onclick="switchTab('laporan')" id="nav-laporan" class="p-3 rounded-xl transition-all text-slate-400 hover:bg-slate-50"><i data-lucide="printer"></i></button>
+                    <button onclick="switchTab('pengaturan')" id="nav-pengaturan" class="p-3 rounded-xl transition-all text-slate-400 hover:bg-slate-50"><i data-lucide="settings"></i></button>
+                    <div class="w-px h-8 bg-slate-200 mx-2"></div>
+                    <button onclick="location.reload()" class="p-3 text-red-500 hover:bg-red-50 rounded-xl transition-all"><i data-lucide="log-out"></i></button>
+                </div>
+            </nav>
+
+            <main class="flex-1 p-6 md:p-10 max-w-6xl mx-auto w-full">
+                <section id="sect-dashboard" class="space-y-8 fade-in text-left">
+                    <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-8 font-bold">
+                        <div>
+                            <h2 class="text-4xl italic mb-3 text-slate-800 leading-tight">Assalamualaikum!</h2>
+                            <p class="text-emerald-700 uppercase tracking-widest text-lg display-nama leading-none"></p>
+                            <p class="text-xs text-blue-600 uppercase tracking-widest mt-1 display-sekolah"></p>
+                        </div>
+                        <button onclick="openInputModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-10 py-5 rounded-[1.5rem] font-bold shadow-xl flex items-center gap-3 text-xs tracking-widest uppercase active:scale-95 transition-all">
+                            <i data-lucide="plus"></i> Rekod Kinerja Baru
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-8 text-center font-bold uppercase tracking-widest font-black">
+                        <div class="bg-white p-8 rounded-[2rem] border shadow-sm"><p class="text-[10px] text-slate-400 mb-2">Total Entri</p><p id="stat-entri" class="text-5xl">0</p></div>
+                        <div class="bg-white p-8 rounded-[2rem] border shadow-sm"><p class="text-[10px] text-slate-400 mb-2">Bulan Aktif</p><p id="stat-bulan" class="text-3xl uppercase"></p></div>
+                        <div class="bg-white p-8 rounded-[2rem] border shadow-sm"><p class="text-[10px] text-slate-400 mb-2">Koneksi</p><p class="text-xl text-emerald-600 tracking-tight">ONLINE</p></div>
+                    </div>
+                </section>
+
+                <section id="sect-laporan" class="hidden space-y-6 fade-in text-center font-bold">
+                    <div class="no-print bg-white p-6 rounded-2xl shadow-sm border flex flex-wrap justify-between items-center gap-4">
+                        <div class="flex items-center gap-3">
+                            <select id="select-bulan" onchange="renderLaporan()" class="p-3 border rounded-xl font-bold text-slate-700 outline-none bg-slate-50 shadow-inner">
+                                <option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option>
+                                <option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option>
+                                <option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option>
+                                <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+                            </select>
+                            <button onclick="togglePrintMode()" class="bg-orange-500 text-white px-5 py-3 rounded-xl font-bold text-[10px] uppercase shadow-md transition-all active:scale-95 font-black">
+                                <i data-lucide="book-open" class="w-4 h-4 mr-1"></i> Sampul / Tabel
+                            </button>
+                            <button id="btn-foto-toggle" onclick="toggleFotoView()" class="bg-slate-100 text-slate-500 px-5 py-3 rounded-xl font-bold text-[10px] uppercase shadow-md transition-all font-black">
+                                Tanpa Foto
+                            </button>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="unduhWord()" class="bg-blue-600 text-white px-6 py-3 rounded-xl font-bold shadow-lg uppercase text-[10px] tracking-widest hover:bg-blue-700 font-black"><i data-lucide="download" class="w-4 h-4 mr-1"></i> UNDUH WORD</button>
+                            <button onclick="window.print()" class="bg-slate-800 text-white px-10 py-4 rounded-2xl font-bold shadow-xl uppercase text-[10px] tracking-widest font-black"><i data-lucide="printer" class="w-4 h-4 mr-1"></i> Cetak PDF</button>
+                        </div>
+                    </div>
+                    <div id="print-area" class="print-area bg-white p-12 md:p-16 shadow-2xl mx-auto w-full max-w-[21cm] min-h-[29.7cm] border overflow-hidden">
+                    </div>
+                </section>
+
+                <section id="sect-pengaturan" class="hidden max-w-4xl mx-auto space-y-10 fade-in text-left font-bold">
+                    <div class="bg-white p-10 rounded-[2.5rem] shadow-xl border">
+                        <h2 class="text-2xl border-b pb-6 mb-8 italic underline decoration-emerald-500 decoration-4 uppercase font-black text-slate-800">Profil Laporan</h2>
+                        <form id="form-settings" class="space-y-8 font-bold text-slate-700">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="space-y-2"><label class="text-xs text-slate-400 uppercase">Nama Lengkap Guru PAI</label><input type="text" id="set-nama" class="w-full p-4 bg-slate-50 border rounded-2xl outline-none font-bold"></div>
+                                <div class="space-y-2"><label class="text-xs text-slate-400 uppercase">Unit Tugas / Sekolah</label><input type="text" id="set-sekolah" class="w-full p-4 bg-slate-50 border rounded-2xl outline-none font-bold"></div>
+                                <div class="space-y-2"><label class="text-xs text-slate-400 uppercase">Nama Kepala Sekolah</label><input type="text" id="set-kepsek" class="w-full p-4 bg-slate-50 border rounded-2xl outline-none font-bold"></div>
+                                <div class="space-y-2"><label class="text-xs text-slate-400 uppercase">NIP Kepala Sekolah</label><input type="text" id="set-nip-kepsek" class="w-full p-4 bg-slate-50 border rounded-2xl outline-none font-bold"></div>
+                                <div class="space-y-2"><label class="text-xs text-slate-400 uppercase">Nama Pengawas PAI</label><input type="text" id="set-nama-pengawas" class="w-full p-4 bg-slate-50 border rounded-2xl outline-none font-bold"></div>
+                                <div class="space-y-2"><label class="text-xs text-slate-400 uppercase">NIP Pengawas PAI</label><input type="text" id="set-nip-pengawas" class="w-full p-4 bg-slate-50 border rounded-2xl outline-none font-bold"></div>
+                                <div class="space-y-2 col-span-2"><label class="text-xs text-slate-400 uppercase">Tahun (Hanya Tahun Awal)</label><input type="number" id="set-tahun-start" class="w-full p-4 bg-slate-50 border rounded-2xl outline-none font-bold" placeholder="Contoh: 2025"></div>
+                            </div>
+                            <button type="submit" class="w-full bg-emerald-600 text-white font-bold py-5 rounded-2xl shadow-xl uppercase tracking-widest text-sm font-black italic">Simpan Perubahan</button>
+                        </form>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL INPUT -->
+    <div id="modal-input" class="hidden fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4">
+        <form id="form-lckh" class="bg-white rounded-[2.5rem] w-full max-w-xl p-10 space-y-6 shadow-2xl relative font-bold animate-in zoom-in duration-300">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                <h2 class="text-2xl font-bold text-slate-800 italic uppercase font-black tracking-tight">Input Kegiatan LCKH</h2>
+                <button type="button" onclick="closeInputModal()" class="text-slate-300 hover:text-red-500 transition-all"><i data-lucide="x" class="w-8 h-8"></i></button>
+            </div>
+            <div class="space-y-4 text-left font-bold text-slate-700">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1"><label class="text-[10px] text-slate-400 uppercase tracking-widest block mb-1">Tanggal Kegiatan</label><input type="date" id="in-tanggal" required class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none font-bold shadow-inner"></div>
+                    <div class="space-y-1"><label class="text-[10px] text-slate-400 uppercase tracking-widest block mb-1">Status / Ket</label><input type="text" id="in-ket" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl uppercase font-bold outline-none shadow-inner" value="Terlaksana"></div>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] text-slate-400 uppercase tracking-widest block mb-1">Uraian Capaian Kinerja Harian</label>
+                    <textarea id="in-uraian" required rows="5" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold outline-none leading-relaxed shadow-inner" placeholder="Tulis rincian tugas Bapak..."></textarea>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] text-slate-400 uppercase block tracking-widest mb-1">Foto Dokumentasi (Opsional)</label>
+                    <input type="file" id="in-foto" class="hidden" accept="image/*" onchange="previewPhoto(this)">
+                    <label for="in-foto" class="block w-full border-2 border-dashed border-slate-200 p-6 rounded-2xl text-center cursor-pointer bg-slate-50 hover:bg-emerald-50 hover:border-emerald-200 transition-all group">
+                        <i data-lucide="camera" class="mx-auto text-slate-300 group-hover:text-emerald-500 mb-1 w-8 h-8 transition-colors"></i> 
+                        <span class="text-[9px] font-bold uppercase tracking-widest text-slate-400 group-hover:text-emerald-600 transition-colors">Klik untuk Pilih Gambar</span>
+                    </label>
+                    <img id="img-prev" src="" class="hidden w-24 h-24 rounded-2xl object-cover border-4 border-white shadow-lg mx-auto mt-4">
+                </div>
+            </div>
+            <button type="submit" class="w-full bg-emerald-700 text-white py-5 rounded-2xl font-bold shadow-xl transition-all uppercase tracking-widest text-sm italic font-black active:scale-[0.98]">Simpan</button>
+        </form>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="hidden fixed bottom-10 left-1/2 -translate-x-1/2 z-[200] bg-slate-900 text-white px-8 py-4 rounded-full shadow-2xl border border-white/10 flex items-center gap-3 font-bold animate-in slide-in-from-bottom-5">
+        <i data-lucide="check-circle-2" class="text-emerald-400"></i> <span id="toast-text">Berhasil</span>
+    </div>
+
+    <script>
+        // --- KONFIGURASI GLOBAL ---
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyAIT5uC5sXjORruIthI6e1h5SOE4j6I60sw7_HlX7llT7H2P2S6DGrFr-nqLwuPjIU/exec"; 
+        
+        let db = []; 
+        let userProfile = JSON.parse(localStorage.getItem('lckh_user')) || { tahun: new Date().getFullYear() };
+
+        const daftarBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        let selBulan = new Date().getMonth() + 1;
+        let modeTampil = 'laporan';
+        let showPhotoColumn = false; 
+        let tempPhotoData = "";
+
+        // --- HELPER SINKRONISASI ---
+        function runSync(action, params, callbackFn) {
+            document.getElementById('global-loader').classList.remove('hidden');
+            const callbackName = 'sibesti_' + Date.now();
+            window[callbackName] = (data) => {
+                delete window[callbackName];
+                document.getElementById('global-loader').classList.add('hidden');
+                if(callbackFn) callbackFn(data);
+            };
+            const script = document.createElement('script');
+            let url = `${WEB_APP_URL}?action=${action}&callback=${callbackName}`;
+            for(let key in params) { url += `&${key}=${encodeURIComponent(params[key])}`; }
+            script.src = url;
+            document.body.appendChild(script);
+        }
+
+        async function postSync(data) {
+            document.getElementById('global-loader').classList.remove('hidden');
+            try {
+                await fetch(WEB_APP_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) });
+                return { success: true };
+            } catch (e) { return { success: false }; }
+            finally { document.getElementById('global-loader').classList.add('hidden'); }
+        }
+
+        // --- AUTH ---
+        document.getElementById('form-login').onsubmit = function(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-username').value;
+            const p = document.getElementById('login-password').value;
+            runSync("login", { nip: u, pass: p }, (result) => {
+                if(result.success) {
+                    userProfile = result.user;
+                    localStorage.setItem('lckh_user', JSON.stringify(userProfile));
+                    runSync("get_data", { nip: userProfile.nip }, (dataResult) => {
+                        db = dataResult.data || [];
+                        document.getElementById('view-auth').classList.add('hidden');
+                        document.getElementById('view-main').classList.remove('hidden');
+                        updateUI();
+                        lucide.createIcons();
+                    });
+                } else { alert("NIP atau Kata Sandi salah!"); }
+            });
+        };
+
+        // --- PROFILE ---
+        function updateUI() {
+            document.querySelectorAll('.display-nama').forEach(el => el.innerText = userProfile.nama);
+            document.querySelectorAll('.display-sekolah').forEach(el => el.innerText = userProfile.sekolah);
+            document.getElementById('stat-entri').innerText = db.length;
+            document.getElementById('stat-bulan').innerText = daftarBulan[selBulan-1];
+            
+            document.getElementById('set-nama').value = userProfile.nama || "";
+            document.getElementById('set-sekolah').value = userProfile.sekolah || "";
+            document.getElementById('set-kepsek').value = userProfile.kepsek || "";
+            document.getElementById('set-nip-kepsek').value = userProfile.nipKepsek || "";
+            document.getElementById('set-nama-pengawas').value = userProfile.pengawas || "";
+            document.getElementById('set-nip-pengawas').value = userProfile.nipPengawas || "";
+            document.getElementById('set-tahun-start').value = parseInt(userProfile.tahun) || new Date().getFullYear();
+        }
+
+        document.getElementById('form-settings').onsubmit = async function(e) {
+            e.preventDefault();
+            const tStart = parseInt(document.getElementById('set-tahun-start').value);
+            const dataProfile = {
+                nama: document.getElementById('set-nama').value, sekolah: document.getElementById('set-sekolah').value,
+                kepsek: document.getElementById('set-kepsek').value, nipKepsek: document.getElementById('set-nip-kepsek').value,
+                pengawas: document.getElementById('set-nama-pengawas').value, nipPengawas: document.getElementById('set-nip-pengawas').value,
+                tahun: tStart
+            };
+            userProfile = { ...userProfile, ...dataProfile };
+            localStorage.setItem('lckh_user', JSON.stringify(userProfile));
+            await postSync({ action: "save_settings", nip: userProfile.nip, data: dataProfile });
+            showToast("Profil Disimpan!");
+            updateUI();
+        };
+
+        // --- INPUT ---
+        function openInputModal() { 
+            document.getElementById('in-tanggal').valueAsDate = new Date(); // Default hari ini
+            document.getElementById('modal-input').classList.remove('hidden'); 
+        }
+        function closeInputModal() { 
+            document.getElementById('modal-input').classList.add('hidden'); 
+            tempPhotoData = ""; document.getElementById('img-prev').classList.add('hidden');
+        }
+        function previewPhoto(input) {
+            const reader = new FileReader();
+            reader.onload = (e) => { tempPhotoData = e.target.result; document.getElementById('img-prev').src = e.target.result; document.getElementById('img-prev').classList.remove('hidden'); };
+            if(input.files[0]) reader.readAsDataURL(input.files[0]);
+        }
+
+        document.getElementById('form-lckh').onsubmit = async function(e) {
+            e.preventDefault();
+            const tgl = document.getElementById('in-tanggal').value;
+            const item = {
+                tanggal: tgl,
+                hari: ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"][new Date(tgl).getDay()],
+                uraian: document.getElementById('in-uraian').value,
+                ket: document.getElementById('in-ket').value,
+                foto: tempPhotoData 
+            };
+            db.push(item);
+            await postSync({ action: "save_entry", nip: userProfile.nip, data: item });
+            showToast("Kinerja Tersimpan!");
+            closeInputModal(); updateUI();
+        };
+
+        // --- LAPORAN ---
+        function toggleFotoView() {
+            showPhotoColumn = !showPhotoColumn;
+            const btn = document.getElementById('btn-foto-toggle');
+            btn.innerText = showPhotoColumn ? 'DENGAN FOTO' : 'TANPA FOTO';
+            btn.className = showPhotoColumn ? 'bg-blue-600 text-white px-5 py-3 rounded-xl font-bold text-[10px] uppercase shadow-md font-black' : 'bg-slate-100 text-slate-500 px-5 py-3 rounded-xl font-bold text-[10px] uppercase shadow-md font-black';
+            renderLaporan();
+        }
+
+        function togglePrintMode() { modeTampil = modeTampil === 'laporan' ? 'cover' : 'laporan'; renderLaporan(); }
+
+        function renderLaporan() {
+            selBulan = parseInt(document.getElementById('select-bulan').value);
+            const area = document.getElementById('print-area');
+            const filtered = db.filter(d => new Date(d.tanggal).getMonth() + 1 == selBulan).sort((a,b) => new Date(a.tanggal) - new Date(b.tanggal));
+            
+            // --- LOGIKA TAHUN PELAJARAN & SEMESTER (INSTRUKSI USER) ---
+            const tStart = parseInt(userProfile.tahun) || 2025;
+            let tpDisplay = "";
+            let semesterDisplay = "";
+            let currentYearInReport = new Date().getFullYear();
+
+            if (selBulan >= 7 && selBulan <= 12) {
+                tpDisplay = `${tStart}/${tStart + 1}`;
+                semesterDisplay = "Semester 1 (Ganjil)";
+                currentYearInReport = tStart;
+            } else {
+                tpDisplay = `${tStart - 1}/${tStart}`;
+                semesterDisplay = "Semester 2 (Genap)";
+                currentYearInReport = tStart;
+            }
+
+            if(modeTampil === 'cover') {
+                area.innerHTML = `<div class="text-center flex flex-col items-center justify-between min-h-[26cm] py-8 font-bold font-arial">
+                    <div class="space-y-4">
+                        <h1 class="text-[20pt] uppercase font-bold tracking-tight">LAPORAN CAPAIAN KINERJA HARIAN (LCKH)</h1>
+                        <h2 class="text-[18pt] uppercase font-bold tracking-tight">GURU PENDIDIKAN AGAMA ISLAM</h2>
+                        <h2 class="text-[16pt] uppercase font-bold mt-2">TAHUN PELAJARAN ${tpDisplay}</h2>
+                        <h2 class="text-[16pt] uppercase font-bold">BULAN: ${daftarBulan[selBulan-1].toUpperCase()} ${currentYearInReport}</h2>
+                    </div>
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEieg2rVP6yMnKIn4w-RyPPu0aX2Y5RuVKZjbmCX22xeufDzoOzi8CVbCHIsVWPIAWVdlsgNlCildj4SBwnYqar7Prssf3g7H0PmSJ8X55wMlRFMwilGx1R_zYsY7kH66KhIyuIAjCQXPBNp4hVCbicFN8nAu3BnjjYsuE3dGdfjX1DZc_4ALeM7_i3iOeI/s1527/Kementerian_Agama_new_logo-removebg-preview.png" class="w-60 mx-auto" />
+                    <div class="w-full max-w-xl mx-auto text-left space-y-4 text-[16pt] px-10 font-bold">
+                        <div class="grid grid-cols-[140px_30px_1fr]"><span>NAMA</span><span class="text-center">:</span><span class="uppercase">${userProfile.nama}</span></div>
+                        <div class="grid grid-cols-[140px_30px_1fr]"><span>NIP</span><span class="text-center">:</span><span>${userProfile.nip}</span></div>
+                    </div>
+                    <div class="mt-16 space-y-2"><h3 class="text-[22pt] uppercase font-bold text-slate-800 leading-tight">${userProfile.sekolah}</h3><h3 class="text-[18pt] uppercase font-bold text-slate-800 tracking-widest text-slate-600">TAHUN ${currentYearInReport}</h3></div>
+                </div>`;
+            } else {
+                let rows = filtered.map((d,i) => {
+                    let fotoTd = showPhotoColumn ? `<td class='text-center'>${d.foto ? `<img src="${d.foto}" class="w-20 h-20 object-cover mx-auto border border-black shadow-sm" />` : '-'}</td>` : '';
+                    return `<tr><td class='text-center align-top'>${i+1}</td><td class='text-center align-top font-bold'>${d.hari}<br/><span class='font-normal text-[9pt]'>${new Date(d.tanggal).toLocaleDateString('id-ID')}</span></td><td class='text-justify align-top font-bold'>${d.uraian}</td>${fotoTd}<td class='text-center align-top font-bold uppercase'>${d.ket}</td></tr>`;
+                }).join('');
+                
+                area.innerHTML = `
+                <div class="text-center font-bold mb-10 border-b-2 border-black pb-4 font-arial">
+                    <p class="text-[14pt] uppercase font-black">KANTOR KEMENTERIAN AGAMA KABUPATEN BEKASI</p>
+                    <p class="text-[12pt] uppercase font-black">LAPORAN CAPAIAN KINERJA HARIAN (LCKH)</p>
+                    <p class="text-[12pt] uppercase font-black">GURU PENDIDIKAN AGAMA ISLAM (GPAI) BULAN ${daftarBulan[selBulan-1].toUpperCase()} ${currentYearInReport}</p>
+                    <p class="text-[11pt] uppercase font-bold">TAHUN PELAJARAN ${tpDisplay} - ${semesterDisplay}</p>
+                </div>
+                <div class="text-[11pt] space-y-1 mb-6 text-left font-bold font-arial">
+                    <div class="grid grid-cols-[160px_20px_1fr]"><span>NAMA LENGKAP</span><span>:</span><span class="uppercase">${userProfile.nama}</span></div>
+                    <div class="grid grid-cols-[160px_20px_1fr]"><span>NIP</span><span>:</span><span>${userProfile.nip}</span></div>
+                    <div class="grid grid-cols-[160px_20px_1fr]"><span>TEMPAT TUGAS</span><span>:</span><span class="italic uppercase">${userProfile.sekolah}</span></div>
+                </div>
+                <table class="official-table">
+                    <thead><tr><th class='w-10'>NO</th><th class='w-44'>HARI / TANGGAL</th><th class='text-center'>URAIAN CAPAIAN KINERJA HARIAN</th>${showPhotoColumn ? `<th class='w-32'>FOTO</th>` : ''}<th class='w-24'>KET</th></tr></thead>
+                    <tbody>${rows || `<tr><td colspan="${showPhotoColumn ? 5 : 4}" class="py-10 text-center italic text-slate-300">Belum ada data kinerja.</td></tr>`}</tbody>
+                </table>
+                <div class="mt-8 grid grid-cols-2 text-center text-[11pt] gap-y-12 font-arial">
+                    <div>
+                        <p class="mb-2">Mengetahui,<br/>Kepala Sekolah</p>
+                        <div class="mt-14 leading-none"> <!-- JARAK TANDA TANGAN DIKURANGI -->
+                            <p class="uppercase font-black underline mb-1">${userProfile.kepsek}</p>
+                            <p class="font-normal text-slate-700">NIP. ${userProfile.nipKepsek}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="mb-2">Bekasi, ${new Date().getDate()} ${daftarBulan[selBulan-1]} ${currentYearInReport}<br/>Guru PAI</p>
+                        <div class="mt-14 leading-none"> <!-- JARAK TANDA TANGAN DIKURANGI -->
+                            <p class="uppercase font-black underline mb-1">${userProfile.nama}</p>
+                            <p class="font-normal text-slate-700">NIP. ${userProfile.nip}</p>
+                        </div>
+                    </div>
+                    <div class="col-span-2">
+                        <p class="mb-2">Mengetahui :<br/>Pengawas PAI</p>
+                        <div class="mt-16 leading-none"> <!-- JARAK TANDA TANGAN PENGAWAS DIKURANGI -->
+                            <p class="uppercase font-black underline mb-1">${userProfile.pengawas}</p>
+                            <p class="font-normal text-slate-700">NIP. ${userProfile.nipPengawas}</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- KETERANGAN: TIDAK BOLD (INSTRUKSI USER) -->
+                <div class="mt-10 text-left text-[11pt] font-arial italic border-t pt-4 border-slate-100 font-normal">
+                    <p class="underline mb-2">Keterangan :</p>
+                    <ol class="list-decimal ml-6">
+                        <li>Dilampirkan Absensi Siaga GPAI</li>
+                        <li>Rangkap 2</li>
+                    </ol>
+                </div>`;
+            }
+        }
+
+        function unduhWord() {
+            const h = document.getElementById('print-area').innerHTML;
+            const blob = new Blob([`<html><head><meta charset='utf-8'><style>body { font-family: Arial; } .official-table { border-collapse: collapse; width: 100%; border: 1pt solid black; } .official-table th, .official-table td { border: 1pt solid black; padding: 5pt; } .mt-14 { margin-top: 40pt; } .mt-16 { margin-top: 50pt; } .underline { text-decoration: underline; }</style></head><body>${h}</body></html>`], { type: 'application/msword' });
+            const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `LCKH_${userProfile.nama}.doc`; link.click();
+        }
+
+        function showAuthPanel(p) {
+            ['login', 'register', 'forgot'].forEach(x => document.getElementById('auth-'+x).classList.add('hidden'));
+            document.getElementById('auth-'+p).classList.remove('hidden');
+        }
+        function switchTab(t) {
+            ['dashboard', 'laporan', 'pengaturan'].forEach(x => document.getElementById('sect-'+x).classList.add('hidden'));
+            document.getElementById('sect-'+t).classList.remove('hidden');
+            if(t==='laporan') renderLaporan();
+        }
+        function togglePasswordVisibility() {
+            const p = document.getElementById('login-password');
+            const i = document.getElementById('eye-icon');
+            p.type = p.type === "password" ? "text" : "password";
+            i.setAttribute('data-lucide', p.type === "password" ? 'eye' : 'eye-off');
+            lucide.createIcons();
+        }
+        function showToast(t) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').innerText = t;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+        window.onload = () => { 
+            lucide.createIcons(); 
+            updateUI(); 
+            document.getElementById('select-bulan').value = new Date().getMonth() + 1;
+        };
+    </script>
+</body>
+</html>
